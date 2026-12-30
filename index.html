@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mood Jar — Kinetic Archive</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <main class="shell">
+    <!-- Top Spec Bar -->
+    <header class="topbar">
+      <div class="title-block">
+        <span class="tag">EXP. 02 / PHYSICS ARCHIVE</span>
+        <h1>Mood <em>Jar</em></h1>
+      </div>
+      <div class="meta-controls">
+        <button type="button" id="soundToggle" class="chip-btn" aria-pressed="true">SFX: ON</button>
+        <button type="button" id="shakeBtn" class="chip-btn accent">SHAKE JAR</button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <!-- Left: Interactive Physics Canvas Jar -->
+      <div class="canvas-panel">
+        <div class="canvas-meta">
+          <span id="jarCount">00 ITEMS</span>
+          <span>CLICK A PIECE TO READ</span>
+        </div>
+        <canvas id="jarCanvas" width="440" height="500"></canvas>
+        <div class="canvas-foot">
+          <div class="month-nav">
+            <button type="button" id="prevMonth" aria-label="Previous month">←</button>
+            <span id="monthLabel">DEC 2026</span>
+            <button type="button" id="nextMonth" aria-label="Next month">→</button>
+          </div>
+          <span class="hint">hover &amp; drag inside jar to nudge</span>
+        </div>
+      </div>
+
+      <!-- Right: Input Console & Monthly Strip -->
+      <div class="console-col">
+        <form id="moodForm" class="console-box">
+          <div class="box-head">
+            <span>NEW ENTRY</span>
+            <input type="date" id="noteDate" required />
+          </div>
+
+          <div class="mood-grid" id="moodPicker">
+            <button type="button" class="mood-btn active" data-mood="happy">
+              <i class="dot" style="background:#eab84d"></i>
+              <span>Happy</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="calm">
+              <i class="dot" style="background:#6f9ec4"></i>
+              <span>Calm</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="excited">
+              <i class="dot" style="background:#d96b52"></i>
+              <span>Excited</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="tired">
+              <i class="dot" style="background:#7a8596"></i>
+              <span>Tired</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="wired">
+              <i class="dot" style="background:#26568c"></i>
+              <span>Wired</span>
+            </button>
+          </div>
+
+          <textarea
+            id="noteText"
+            rows="3"
+            maxlength="160"
+            placeholder="Write one honest line about today..."
+            required
+          ></textarea>
+
+          <button type="submit" class="drop-btn">DROP INTO JAR ↓</button>
+        </form>
+
+        <!-- Compact barcode-style month strip -->
+        <div class="console-box">
+          <div class="box-head">
+            <span>MONTH TIMELINE</span>
+            <span id="dominantMood">—</span>
+          </div>
+          <div class="timeline-strip" id="timelineStrip"></div>
+          <div class="timeline-legend" id="timelineLegend"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reader Modal -->
+  <div class="modal" id="noteModal">
+    <article class="slip-card">
+      <div class="slip-top">
+        <span id="modalDate">2026-12-30</span>
+        <button type="button" id="modalClose" aria-label="Close">×</button>
+      </div>
+      <div class="slip-mood" id="modalMood"></div>
+      <p id="modalText"></p>
+      <div class="slip-foot">
+        <button type="button" id="deleteBtn">REMOVE ENTRY</button>
+      </div>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
