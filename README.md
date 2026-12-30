@@ -4,7 +4,7 @@ Interactive mood jar built with vanilla JS, HTML5 Canvas physics, and Web Audio 
 
 An interactive, physics-based digital mood jar built with vanilla HTML, CSS, and JavaScript. Styled after a cyanotype architectural blueprint, each daily note drops into the jar as a physical token that collides, settles, and reacts when you move your cursor or shake the jar.
 
-**Live Demo:** `https://ghaidamutia10-hash.github.io/kinetic-mood-jar/`
+**Live Demo:** https://ghaidamutia10-hash.github.io/Kinetic-Mood-Jar/
 
 ## Features
 
